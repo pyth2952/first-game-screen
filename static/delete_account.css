@@ -1,0 +1,35 @@
+      body{
+        display:flex;
+        position:relative;
+        flex-direction:column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color:gainsboro;
+        font-family: Arial, sans-serif;
+      }
+      .home-text{
+        position: absolute;
+        color:black;
+        text-decoration-color:black;
+        bottom:20px;
+      }
+form {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        width: 400px;
+      }
+      input {
+        padding: 8px;
+        font-size: 14px;
+      }
+      button {
+        padding: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      p {
+        margin-top: 10px;
+      }

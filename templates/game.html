@@ -1,33 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>게임 화면</title>
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
-</head>
-<body>
-    <script>
-        const config = {
-            type: Phaser.AUTO,
-            width: 1250,
-            height: 590,
-            scene: {
-                preload: preload,
-                create: create,
-                update: update
-            }
-        };
+  <title>게임 화면</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <script>
+    const config = {
+      type: Phaser.AUTO,
+      width: 1250,
+      height: 590,
+      scene: {
+        preload: preload,
+        create: create,
+        update: update
+      }
+    };
 
-        const game = new Phaser.Game(config);
+    const game = new Phaser.Game(config);
 
-        function preload() {}
+    let ReadyText;
+    let blinkSpeed = 0.02;
+    let opacity = 1;
+    let increasing = false;
+    let gameStarted = false;
+    let movingBox = null;
 
-        function create() {
-            const text = this.add.text(625, 295, '게임 시작!', { fontSize: '100px', color:'white',fontFamily:'Arial'
-            });
-            text.setOrigin(0.5, 0.5);
+    function preload() {}
+
+    function create() {
+      ReadyText = this.add.text(625, 295, 'Ready!!', {
+        fontSize: '80px',
+        color: '#ffffff',
+        fontFamily: 'Arial'
+      });
+      ReadyText.setOrigin(0.5, 0.5);
+
+      this.input.once('pointerdown', () => {
+        gameStarted = true;
+        ReadyText.setVisible(false);
+
+        movingBox = this.add.rectangle(-300, 295, 1300, 590, 0xffffff);
+        movingBox.setOrigin(0.5, 0.5);
+      });
+    }
+
+    function update() {
+      if (!gameStarted) {
+        if (increasing) {
+          opacity += blinkSpeed;
+          if (opacity >= 1) {
+            opacity = 1;
+            increasing = false;
+            blinkSpeed += 0.07;
+          }
+        } else {
+          opacity -= blinkSpeed;
+          if (opacity <= 0) {
+            opacity = 0;
+            increasing = true;
+          }
         }
-
-        function update() {}
-    </script>
-</body>
+        ReadyText.setAlpha(opacity);
+      } else {
+        if (movingBox && movingBox.x < 625) {
+          movingBox.x += 31;
+        }
+      }
+    }
+  </script>
+</head>
+<body></body>
 </html>
